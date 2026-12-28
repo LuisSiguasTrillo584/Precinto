@@ -1,0 +1,36 @@
+name: precinto
+
+description: "Precinto - Boletas de servicio para medidores"
+
+publish_to: 'none'
+
+version: 2.6.0+10
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  file_selector: ^1.1.0
+  excel: ^4.0.6
+  archive: ^3.6.1
+  # Hoja para el cliente (PDF), impresión y vista de boletas en PDF
+  pdf: ^3.12.0
+  printing: ^5.14.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/branding/
+    - assets/ejemplos/

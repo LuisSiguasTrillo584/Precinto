@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Boleta de ejemplo</title>
+<style>body{margin:0;width:701px;height:841px;background:#fdfcf8;position:relative;font:8.6px Arial;color:#1a1a1a;overflow:hidden}
+#f{position:absolute;left:26px;top:19px;width:645px;height:795px;border:1px solid #222;box-sizing:border-box}
+#f>*{position:absolute;box-sizing:border-box}.t{transform:translateY(-50%);white-space:nowrap}.b{background:#111;color:#fff;font-weight:700;text-align:center;height:15px;line-height:15px;left:0;width:357px}
+.l{background:#222}.m{font:13px/1 "Segoe Print","Ink Free",cursive;color:#1f3a8a;transform:translateY(-50%) rotate(var(--g,0deg));white-space:nowrap}.c{width:12px;height:12px;border:1px solid #222;transform:translateY(-50%)}</style><div id="f"></div>
+<script>
+// Formato «Notificación de inspección», con las mismas medidas que usa la app (645 × 795). Datos inventados.
+const D={84451:{sum:'10482',cli:'Rosa Ejemplo H.',dir:'Av. Los Pinos 312',dis:'Comas',ord:'8100000001',hor:'09:41',r:['n.d.','451208','CMP','18250.0','1','5-1','n.d.','LAA01','Mono','no'],i:['n.d.','20042166','HEX','0','1','6-1','n.d.','LX-2','Mono','sí'],im:'n.d.',ia:'25 A',R:'2.4',v:'n.d.',a:0,iz:'10481',de:'10483',obs:['Cambio de medidor por','antigüedad. Cerradura,','mica e interruptor 25 A.','Rotulado.'],u:'Rosa Ejemplo H.',ud:'00000001',p:'Titular',t:'T. Ejemplo Uno',td:'11111111'},
+84452:{sum:'20915',cli:'Jorge Ejemplo Q.',dir:'Jr. Las Gardenias 145',dis:'Los Olivos',ord:'8100000002',hor:'10:25',r:['n.d.','7781230','GAN','40126','1','5-1','n.d.','AAA01','Mono','sí'],i:Array(10).fill('—'),im:'n.d.',ia:'n.d.',R:'n.d.',v:'n.d.',a:-1,iz:'20914',de:'20916',obs:['No efectivo: servicio','ya normalizado.'],u:'Jorge Ejemplo Q.',ud:'00000002',p:'Titular',t:'T. Ejemplo Uno',td:'11111111'},
+84453:{sum:'33107',cli:'Comercial Ejemplo SAC',dir:'Av. Universitaria 2010',dis:'San Martín de Porres',ord:'8100000003',hor:'11:50',r:['n.d.','1196981','SCH','75714','1','15-1','n.d.','GAA03','Trif.','no'],i:Array(10).fill('—'),im:'n.d.',ia:'n.d.',R:'n.d.',v:'n.d.',a:0,iz:'33106',de:'33108',obs:['Mica trifásica y','cerradura nuevas.'],u:'A. Ejemplo',ud:'00000003',p:'Encargado',t:'T. Ejemplo Uno',td:'11111111'}};
+const n=new URLSearchParams(location.search).get('n')||84451,d=D[n],f=document.getElementById('f');let k=0;
+const T=(x,y,s,o='')=>f.insertAdjacentHTML('beforeend',`<div class="t" style="left:${x}px;top:${y}px;${o}">${s}</div>`),M=(x,y,s,z=13)=>f.insertAdjacentHTML('beforeend',`<div class="m" style="left:${x}px;top:${y-1}px;font-size:${z}px;--g:${((k++*37)%5-2)*.4}deg">${s}</div>`),B=(y,s)=>f.insertAdjacentHTML('beforeend',`<div class="b" style="top:${y-7.5}px">${s}</div>`),L=(x,y,w,h)=>f.insertAdjacentHTML('beforeend',`<div class="l" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`),C=(x,y,on)=>{f.insertAdjacentHTML('beforeend',`<div class="c" style="left:${x}px;top:${y}px"></div>`);on&&M(x+1,y-1,'✓',15)};
+L(357,0,1,720);L(0,697,357,1);
+T(178,21,'<b style="font-size:12px;display:block;text-align:center;line-height:16px">NOTIFICACIÓN DE INSPECCIÓN - SOLICITUD DE<br>SERVICIO</b>','transform:translate(-50%,-50%)');
+f.insertAdjacentHTML('beforeend','<div style="left:371px;top:10px;width:264px;height:62px;border:1px solid #222"></div>');T(380,24,'<b>BOLETA N.º</b>');M(420,50,n,24);
+for(const [x,y,l,v,w] of [[4,58,'SUMINISTRO:',d.sum,62],[182,58,'CLIENTE:',d.cli,42],[4,75,'DIRECCIÓN:',d.dir,55],[4,92,'DISTRITO:',d.dis,50],[4,109,'N° DE ORDEN:',d.ord,62],[4,126,'FECHA:','13/12/2026',36],[182,126,'HORA:',d.hor,30]]){T(x,y,`<b>${l}</b>`);M(x+w,y,v)}
+f.insertAdjacentHTML('beforeend','<div style="left:0;top:143px;width:357px;height:16px;background:#c4c4c4;border:1px solid #222;text-align:center;font:700 9.5px/14px Arial">RESULTADO DE LA INSPECCIÓN</div>');
+T(168,167.5,'<b>REGISTRADO</b>','transform:translate(-50%,-50%)');T(295,167.5,'<b>INSTALADO</b>','transform:translate(-50%,-50%)');
+['N° DE SERIE','N° DE MEDIDOR','MARCA','ESTADO','FACTOR','CAPACIDAD','AMPERAJE','TIPO / MODELO','FASE','SELLOS'].forEach((l,i)=>{const y=184+16.45*i;L(0,y-8.2,357,1);T(52,y,`<b>${l}</b>`,'transform:translate(-50%,-50%)');M(112,y,d.r[i]);M(241,y,d.i[i])});L(103,159,1,184);L(232,159,1,184);
+B(351,'INTERRUPTOR TERMOMAGNETICO');T(4,367,'<b>MARCA:</b>');M(44,367,d.im);T(4,389,'<b>AMPERAJE</b>');M(58,389,d.ia);
+B(406,'CARGA TOMADA');['R','S','T'].forEach((x,i)=>{T([4,119,248][i],425,`<b>${x} =</b>`);M([26,141,270][i],425,i?'n.d.':d.R)});L(115,414,1,21);L(244,414,1,21);
+B(443,'PRUEBA DE AISLAMIENTO');T(4,462,'1 - Conforme');C(66,462,d.a==0);T(114,462,'2 - Tierra');C(158,462);T(223,462,'3 - Bajo Aislamiento');C(318,462);T(114,494,'<b>VALOR:</b>');M(148,494,d.v);T(200,494,'Ω');
+B(513,'SUMINISTROS ALEDAÑOS');T(4,531,'<b>IZQ:</b>');M(26,531,d.iz);T(188,531,'<b>DER:</b>');M(212,531,d.de);T(4,551,'<b>Medidor:</b>');T(188,551,'<b>Medidor:</b>');M(6,568,'n.d.');M(190,568,'n.d.');
+B(589,'INSPECCIÓN DE LOS ACCESORIOS EN CAJA');['Caja Conforme:','Tapa Conforme:','Cerradura Conforme:','Se deja caja portamedidor cerrada:'].forEach((l,i)=>{const y=611+23.7*i;T(4,y,`<b>${l}</b>`);T(194,y,'<b>SI</b>');C(208,y,1);T(270,y,'<b>NO</b>');C(287,y)});
+T(371,88,'<b>OBSERVACIONES</b>');L(371,96,264,1);d.obs.forEach((s,i)=>M(376,116+24*i,s,14));
+T(371,396,'<b>QUIEN ATIENDE</b>');L(371,404,264,1);[['Nombre:',d.u],['D.N.I.:',d.ud],['Parentesco:',d.p]].forEach((a,i)=>{T(372,420+26*i,a[0]);M(425,420+26*i,a[1])});M(440,515,d.u,19);L(400,530,180,1);T(490,538,'Firma','transform:translate(-50%,-50%)');
+T(371,556,'<b>PERSONAL CONTRATISTA</b>');L(371,564,264,1);[['Nombre:',d.t],['D.N.I.:',d.td]].forEach((a,i)=>{T(372,574+26*i,a[0]);M(425,574+26*i,a[1])});M(440,650,d.t,19);L(400,665,180,1);T(490,673,'Firma','transform:translate(-50%,-50%)');
+L(0,720,645,1);T(322,757,'BOLETA DE EJEMPLO CON DATOS INVENTADOS','transform:translate(-50%,-50%);font-size:11px;letter-spacing:.5px;color:#666');
+</script></html>
